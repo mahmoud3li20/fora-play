@@ -58,9 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: AppText.caption.secondary),
               ]),
             ),
-            CircleIconButton(LucideIcons.search, tooltip: 'Search',
-                onPressed: () => showDemoSnack(context, 'Search isn’t part of this prototype')),
-            const SizedBox(width: 8),
             CircleIconButton(LucideIcons.bell, tooltip: 'Notifications', badge: true,
                 onPressed: () => Nav.notifications(context)),
           ]),
@@ -112,10 +109,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Drop-ins
           SectionHeader(t('Drop-in games', 'مباريات مفتوحة'), linkLabel: t('See all', 'عرض الكل'), onLink: () {}),
-          const SizedBox(height: 12),
-          Text(t('One-off games. No commitment — just show up and play.',
-                  'مباريات لمرة واحدة. بدون التزام — احضر والعب.'),
-              style: AppText.bodyM.secondary),
           const SizedBox(height: 12),
           DateChipRow(items: days, selected: _day, onSelect: (i) => setState(() => _day = i)),
           const SizedBox(height: 12),

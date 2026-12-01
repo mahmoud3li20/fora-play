@@ -58,11 +58,21 @@ class ProfileScreen extends StatelessWidget {
         children: [
           Center(
             child: Column(children: [
-              GestureDetector(onTap: () => Nav.playerCard(context), child: const Avatar(People.me, size: AvatarSize.xl)),
+              _PlayerCardAvatar(onTap: () => Nav.playerCard(context)),
               const SizedBox(height: 12),
               Text(t('OMAR KHALED', 'عمر خالد'), style: AppText.displayM),
               Text(t('Member since Mar 2026 · New Cairo', 'عضو منذ مارس 2026 · القاهرة الجديدة'),
                   style: AppText.caption.secondary),
+              const SizedBox(height: 4),
+              TextButton(
+                onPressed: () => Nav.playerCard(context),
+                style: TextButton.styleFrom(foregroundColor: AppColors.brand, minimumSize: const Size(44, 36)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(t('View player card', 'عرض بطاقة اللاعب'), style: AppText.labelS.brand),
+                  const SizedBox(width: 2),
+                  Icon(forwardIcon(context), size: 16, color: AppColors.brand),
+                ]),
+              ),
               const SizedBox(height: 12),
               AppButton(t('Edit profile', 'تعديل الملف'), size: ButtonSize.s, type: ButtonType.secondary,
                   icon: LucideIcons.pencil, onPressed: () => Nav.editProfile(context)),
@@ -122,6 +132,97 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text('Prototype · sample data only', style: AppText.caption.c(AppColors.textTertiary)),
         ],
+      ),
+    );
+  }
+}
+
+/// Profile picture with a brand gradient ring, a soft pulsing glow and a
+/// trophy badge — invites the player to open their stats (player card).
+class _PlayerCardAvatar extends StatefulWidget {
+  const _PlayerCardAvatar({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  State<_PlayerCardAvatar> createState() => _PlayerCardAvatarState();
+}
+
+class _PlayerCardAvatarState extends State<_PlayerCardAvatar> with SingleTickerProviderStateMixin {
+  late final _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Respect "reduce motion".
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pulse.stop();
+      _pulse.value = 0.5;
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: context.tr('Open your player card', 'افتح بطاقة اللاعب'),
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedBuilder(
+          animation: _pulse,
+          builder: (context, child) {
+            final t = Curves.easeInOut.transform(_pulse.value);
+            return Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const SweepGradient(colors: [
+                  Color(0xFFFF7A3D),
+                  Color(0xFFFFC23D),
+                  Color(0xFFFF4D6D),
+                  Color(0xFFFF7A3D),
+                ]),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.brand.withValues(alpha: 0.18 + 0.22 * t),
+                    blurRadius: 10 + 10 * t,
+                    spreadRadius: 1 + 2 * t,
+                  ),
+                ],
+              ),
+              child: child,
+            );
+          },
+          child: Stack(clipBehavior: Clip.none, children: [
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(color: AppColors.base, shape: BoxShape.circle),
+              child: const Avatar(People.me, size: AvatarSize.xl),
+            ),
+            PositionedDirectional(
+              end: -2,
+              bottom: -2,
+              child: Container(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: AppColors.brand,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.base, width: 3),
+                ),
+                child: Icon(LucideIcons.trophy, size: 14, color: AppColors.onBrand),
+              ),
+            ),
+          ]),
+        ),
       ),
     );
   }

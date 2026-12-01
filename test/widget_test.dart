@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:fora_play/main.dart';
+import 'package:fora_play/core/widgets/layout.dart';
+import 'package:fora_play/data/sport_profiles.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('SportProfile', () {
+    final football = sportProfiles.firstWhere((p) => p.sport == 'Football');
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('goals + assists combine into the combo stat', () {
+      expect(football.statA!.value, 3);
+      expect(football.statB!.value, 2);
+      expect(football.combo, 5);
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('per-game rates drop trailing zeros', () {
+      expect(football.perGame(3), '0.75'); // 3 / 4
+      expect(football.perGame(2), '0.5'); // 2 / 4
+      expect(football.perGame(8), '2'); // 8 / 4
+      expect(football.perGame(football.combo), '1.25');
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('wins + seconds + losses add up to games played', () {
+      for (final p in sportProfiles.where((p) => p.hasGames)) {
+        expect(p.wins + p.seconds + p.losses, p.games, reason: p.sport);
+        expect(p.last5.length, 5, reason: p.sport);
+      }
+    });
+
+    test('every sport in Create game has a profile', () {
+      expect(sportProfiles.map((p) => p.sport), SportIcon.sports);
+    });
+
+    test('sports without games show the empty state', () {
+      final baseball = sportProfiles.firstWhere((p) => p.sport == 'Baseball');
+      expect(baseball.hasGames, isFalse);
+      expect(baseball.perGame(0), '0');
+    });
   });
 }
