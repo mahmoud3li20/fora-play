@@ -1,0 +1,35 @@
+{
+    "name": "Fora Play",
+    "short_name": "Fora",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#121012",
+    "theme_color": "#FF7A3D",
+    "description": "Fora Play redesign prototype: find games, join groups, track every match.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
