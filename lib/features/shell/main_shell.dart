@@ -62,8 +62,9 @@ class _TabBar extends StatelessWidget {
             splashColor: AppColors.brand.withValues(alpha: 0.10),
             highlightColor: Colors.transparent,
             child: Padding(
-              // Icon centre sits 26pt from the top, level with the + button.
-              padding: const EdgeInsets.only(top: 14),
+              // Tab = 24 icon + 4 gap + 16 label = 44pt; 9pt top centres it in the
+              // 62pt bar, same as the 44pt + button.
+              padding: const EdgeInsets.only(top: 9),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icon, size: 24, color: color),
                 const SizedBox(height: 4),
@@ -90,11 +91,11 @@ class _TabBar extends StatelessWidget {
               item(0, LucideIcons.house, context.tr('Home', 'الرئيسية')),
               item(1, LucideIcons.calendar, context.tr('Games', 'مبارياتي')),
               Expanded(
-                // 4pt + 44pt button → centre at 26pt, level with the tab icons.
+                // 9pt + 44pt button + 9pt → vertically centred in the 62pt bar.
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.only(top: 9),
                     child: Semantics(
                       button: true,
                       label: context.tr('Create a game', 'إنشاء مباراة'),
