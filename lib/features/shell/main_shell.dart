@@ -62,7 +62,8 @@ class _TabBar extends StatelessWidget {
             splashColor: AppColors.brand.withValues(alpha: 0.10),
             highlightColor: Colors.transparent,
             child: Padding(
-              padding: const EdgeInsets.only(top: 8),
+              // Icon centre sits 26pt from the top, level with the + button.
+              padding: const EdgeInsets.only(top: 14),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icon, size: 24, color: color),
                 const SizedBox(height: 4),
@@ -89,21 +90,23 @@ class _TabBar extends StatelessWidget {
               item(0, LucideIcons.house, context.tr('Home', 'الرئيسية')),
               item(1, LucideIcons.calendar, context.tr('Games', 'مبارياتي')),
               Expanded(
-                child: Center(
+                // 4pt + 44pt button → centre at 26pt, level with the tab icons.
+                child: Align(
+                  alignment: Alignment.topCenter,
                   child: Padding(
-                    padding: const EdgeInsets.only(top: 6),
+                    padding: const EdgeInsets.only(top: 4),
                     child: Semantics(
                       button: true,
                       label: context.tr('Create a game', 'إنشاء مباراة'),
                       child: Material(
                         color: AppColors.brand,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(15),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
                           onTap: () => Nav.createGame(context),
                           child: SizedBox(
-                            width: 48,
-                            height: 48,
+                            width: 44,
+                            height: 44,
                             child: Icon(LucideIcons.plus, color: AppColors.onBrand),
                           ),
                         ),
