@@ -6,6 +6,7 @@ import '../../core/navigation.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/theme/theme_controller.dart';
+import '../../core/widgets/android_download.dart';
 import '../../core/widgets/avatar.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/layout.dart';
@@ -115,6 +116,9 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 16),
           GroupLabel(t('Help', 'المساعدة')),
           SettingsGroup([
+            if (showAndroidDownload)
+              SettingsRow(icon: LucideIcons.download, title: t('Get the Android app', 'حمّل تطبيق أندرويد'),
+                  onTap: () => openAndroidDownload(context)),
             SettingsRow(icon: LucideIcons.info, title: t('How Fora works', 'كيف يعمل فورا'), onTap: () => Nav.howItWorks(context)),
             SettingsRow(icon: LucideIcons.sparkles, title: t('Ask Tutler (AI assistant)', 'اسأل تاتلر (مساعد ذكي)'),
                 onTap: () => Nav.assistant(context)),

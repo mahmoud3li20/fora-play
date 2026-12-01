@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/android_download.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/layout.dart';
 import '../shell/main_shell.dart';
@@ -143,6 +144,10 @@ class _LoginScreenState extends State<LoginScreen> {
               ]),
               textAlign: TextAlign.center,
             ),
+            if (showAndroidDownload) ...[
+              const SizedBox(height: 24),
+              const AndroidDownloadCard(),
+            ],
           ],
         ),
       ),
